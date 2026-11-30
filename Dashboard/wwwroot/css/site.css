@@ -87,6 +87,37 @@ body:has(#host-flow):not(.scaled) main {
     fill: #365493;
 }
 
+/* Each service card is a darker, muted version of its host's tag colour, so it's obvious which device a service lives on. Pre-mixed hex (15% tag colour over the default card background) rather than color-mix(), for older browsers. */
+.flow-cell[data-host="Brienne"] > .service-card {
+    background-color: #1d3633;
+}
+
+.flow-cell[data-host="Davos"] > .service-card {
+    background-color: #3d2529;
+}
+
+.flow-cell[data-host="Jorah"] > .service-card,
+.flow-cell[data-host="TzerDM2"] > .service-card {
+    background-color: #272c32;
+}
+
+.flow-cell[data-host="Robert"] > .service-card {
+    background-color: #282a45;
+}
+
+.flow-cell[data-host="Sansa"] > .service-card {
+    background-color: #3d3124;
+}
+
+.flow-cell[data-host="Tyrion"] > .service-card {
+    background-color: #222e46;
+}
+
+/* The host tints above override the usual .card:hover background, so the hover highlight is laid over the top instead. */
+.flow-cell > .service-card:hover {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.05));
+}
+
 .host-flow {
     position: relative;
     z-index: 1;
